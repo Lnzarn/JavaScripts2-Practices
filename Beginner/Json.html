@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JSON Example</title>
+</head>
+<body>
+  <h2>JSON Demo</h2>
+  <pre id="output"></pre>
+
+  <script>
+    const output = document.getElementById("output");
+
+    // 1️⃣ A normal JavaScript object
+    const person = {
+      name: "Emyr",
+      age: 20,
+      skills: ["JavaScript", "HTML", "CSS"],
+      isStudent: true
+    };
+
+    // 2️⃣ Convert object ➜ JSON string
+    const jsonString = JSON.stringify(person);
+    console.log("JSON String:", jsonString);
+
+    // Display it on page
+    output.textContent = "JSON String:\n" + jsonString + "\n\n";
+
+    // 3️⃣ Convert JSON string ➜ JavaScript object
+    const parsedData = JSON.parse(jsonString);
+    console.log("Parsed Object:", parsedData);
+
+    // Display parsed info
+    output.textContent += "Parsed Object:\n" + parsedData.name + " is " + parsedData.age + " years old and knows " + parsedData.skills.join(", ") + ".";
+  </script>
+</body>
+</html>

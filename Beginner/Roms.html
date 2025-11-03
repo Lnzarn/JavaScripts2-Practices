@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DOM Example</title>
+</head>
+<body>
+  <div id="container">
+    <h2>Message Board</h2>
+  </div>
+<script>
+    // Step 1: Select the parent element where we’ll add new content
+    const container = document.getElementById("container");
+
+    // Step 2: Create a new paragraph element
+    const newParagraph = document.createElement("p");
+
+    // Step 3: Add text inside the paragraph
+    newParagraph.textContent = "Hello! This paragraph was created using JavaScript.";
+
+    // Step 4: Append the paragraph to the container div
+    container.appendChild(newParagraph);
+  </script>
+  
+</body>
+</html>

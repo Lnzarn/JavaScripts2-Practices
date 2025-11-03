@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <button id="btn2">Click me</button>
+  <p id="msg2">Waiting...</p>
+
+  <script>
+    const button = document.getElementById("btn2");
+    const message = document.getElementById("msg2");
+
+    // Modern way — addEventListener()
+    button.addEventListener("click", function() {
+      message.textContent = "Clicked using addEventListener!";
+    });
+
+    // You can add another listener for the same event
+    button.addEventListener("click", function() {
+      console.log("Another click event listener triggered!");
+    });
+  </script>
+</body>
+</html>

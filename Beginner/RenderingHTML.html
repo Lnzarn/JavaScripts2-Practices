@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Cards</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    .font-poppins { font-family: 'Poppins', sans-serif; }
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+  </style>
+</head>
+<body class="bg-[#FFEADA] min-h-screen p-4">
+  
+  <!-- Container for product cards -->
+  <div id="productContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto"></div>
+
+  <script>
+    // JSON data for products
+    const products = [
+      {
+        id: 1,
+        name: "Orange Spice Scented Candles",
+        description: "Sweet and spicy notes of orange and ginger engulfing your room is the most relaxing way to end the day.",
+        price: 599.00,
+        image: "https://images.pexels.com/photos/4841390/pexels-photo-4841390.jpeg?auto=compress&cs=tinysrgb&h=1080&w=1920"
+      },
+      {
+        id: 2,
+        name: "Lavender Dreams Candle",
+        description: "Calming lavender essence mixed with vanilla creates a peaceful atmosphere perfect for meditation.",
+        price: 649.00,
+        image: "https://images.pexels.com/photos/3773570/pexels-photo-3773570.jpeg?auto=compress&cs=tinysrgb&h=1080&w=1920"
+      },
+      {
+        id: 3,
+        name: "Ocean Breeze Candle",
+        description: "Fresh marine scents combined with subtle hints of sea salt bring the coast to your home.",
+        price: 699.00,
+        image: "https://images.pexels.com/photos/4507246/pexels-photo-4507246.jpeg?auto=compress&cs=tinysrgb&h=1080&w=1920"
+      },
+      {
+        id: 4,
+        name: "Vanilla Bean Candle",
+        description: "Rich and creamy vanilla bean aroma that fills your space with warmth and comfort.",
+        price: 579.00,
+        image: "https://images.pexels.com/photos/5538297/pexels-photo-5538297.jpeg?auto=compress&cs=tinysrgb&h=1080&w=1920"
+      },
+      {
+        id: 5,
+        name: "Cinnamon Spice Candle",
+        description: "Warm cinnamon and clove notes create a cozy autumn atmosphere any time of year.",
+        price: 629.00,
+        image: "https://images.pexels.com/photos/4040643/pexels-photo-4040643.jpeg?auto=compress&cs=tinysrgb&h=1080&w=1920"
+      }
+    ];
+
+    function renderProductCard(product) {
+        // Create main card div
+        const cardDiv = document.createElement('div');
+        cardDiv.className = 'bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300 flex flex-col';
+        
+        // Create image element
+        const img = document.createElement('img');
+        img.src = product.image;
+        img.alt = product.name;
+        img.className = 'w-full h-64 object-cover';
+        
+        // Create content div
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'p-6 flex flex-col flex-grow';
+        
+        // Create title (h2)
+        const title = document.createElement('h2');
+        title.className = 'text-2xl font-bold text-gray-800 mb-3 font-poppins';
+        title.textContent = product.name;
+        
+        // Create description paragraph
+        const description = document.createElement('p');
+        description.className = 'text-gray-600 text-sm mb-4 leading-relaxed font-montserrat';
+        const descItalic = document.createElement('i');
+        descItalic.textContent = product.description;
+        description.appendChild(descItalic);
+        
+        // Create price paragraph
+        const price = document.createElement('p');
+        price.className = 'text-3xl font-bold text-purple-600 mb-6 font-montserrat';
+        price.textContent = '₱' + product.price.toFixed(2);
+        
+        // Create button
+        const button = document.createElement('button');
+        button.className = 'w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-300 shadow-md hover:shadow-lg mt-auto';
+        button.textContent = 'Add to Cart';
+        button.onclick = function() {
+            alert('Added "' + product.name + '" to cart!');
+        };
+        
+        // Append all elements to content div
+        contentDiv.appendChild(title);
+        contentDiv.appendChild(description);
+        contentDiv.appendChild(price);
+        contentDiv.appendChild(button);
+        
+        // Append image and content to card
+        cardDiv.appendChild(img);
+        cardDiv.appendChild(contentDiv);
+        
+        // Return the complete card element
+        return cardDiv;
+    }
+
+    // Function to load and display all products
+    function loadProducts() {
+      const container = document.getElementById('productContainer');
+      
+      // Iterate over each product in the array
+      for (let i = 0; i < products.length; i++) {
+        const productCard = renderProductCard(products[i]);
+        container.appendChild(productCard);
+      }
+    }
+
+    // Call loadProducts when page loads
+    window.onload = function() {
+      loadProducts();
+    };
+  </script>
+
+</body>
+</html>

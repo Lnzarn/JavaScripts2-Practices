@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DOM Selection Example</title>
+</head>
+<body>
+  <h1 id="title">Welcome!</h1>
+
+  <p class="message">Hello, world!</p>
+  <p class="message">This is another paragraph.</p>
+
+  <ul>
+    <li>Apple</li>
+    <li>Banana</li>
+    <li>Cherry</li>
+  </ul>
+
+  <form id="myForm">
+    <input type="text" name="username" value="Emyr">
+    <input type="submit" value="Send">
+  </form>
+
+  <img src="apple.jpg" alt="apple">
+  <img src="banana.jpg" alt="banana">
+
+  <script>
+    // 1️⃣ getElementById()
+    const title = document.getElementById("title");
+    console.log("By ID:", title.textContent);
+
+    // 2️⃣ getElementsByTagName()
+    const listItems = document.getElementsByTagName("li");
+    console.log("By Tag Name:", listItems); // HTMLCollection
+    console.log("First li:", listItems[0].textContent);
+
+    // 3️⃣ getElementsByClassName()
+    const messages = document.getElementsByClassName("message");
+    console.log("By Class Name:", messages);
+    console.log("Second message:", messages[1].textContent);
+
+    // 4️⃣ querySelector() and querySelectorAll()
+    const firstParagraph = document.querySelector(".message"); // first match
+    const allParagraphs = document.querySelectorAll(".message"); // all matches (NodeList)
+    console.log("Query Selector (first):", firstParagraph.textContent);
+    console.log("Query Selector All:", allParagraphs);
+
+    // 5️⃣ HTML Object Collections (document.forms, document.images, etc.)
+    console.log("All forms:", document.forms);
+    console.log("First form ID:", document.forms[0].id);
+    console.log("All images:", document.images);
+    console.log("First image alt:", document.images[0].alt);
+
+    // Example: accessing a specific input by name
+    const usernameField = document.forms["myForm"]["username"];
+    console.log("Username value:", usernameField.value);
+  </script>
+</body>
+</html>
